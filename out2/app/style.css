@@ -88,6 +88,14 @@ main { max-width: 1180px; margin: 0 auto; padding: 16px 20px 32px; }
 .verdict.newlow { background: #1d6b3c; color: #c9f2d4; }
 .verdict.strong { background: #8a5a12; color: #ffe1a8; }
 .verdict.routine { background: #4a4a4a; color: #e0e0e0; }
+.verdict.inflated { background: #7a1f1f; color: #ffd2d2; }
+.compare { margin: 0 0 10px; font-size: 12.5px; color: #9fc3e8; }
+.compare-table { width: 100%; border-collapse: collapse; margin: 0 0 6px; font-size: 14px; }
+.compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #4a3823; }
+.compare-table th { color: #a99a86; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.compare-table td:nth-child(2) { font-weight: 800; color: #ffc857; }
+.best { background: #1d6b3c; color: #c9f2d4; border-radius: 4px; padding: 2px 7px; font-size: 12px; font-weight: 800; }
+.compare-note { margin: 0 0 20px; font-size: 12.5px; color: #a99a86; }
 .card h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; }
 .card h3 a { color: #f5efe6; text-decoration: none; }
 .card h3 a:hover { text-decoration: underline; }

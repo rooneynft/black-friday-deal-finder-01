@@ -24,7 +24,24 @@ export function checkedLabel(iso) {
 function verdictClass(v) {
   if (v === 'NEW LOW') return 'verdict newlow';
   if (v === 'STRONG PRICE') return 'verdict strong';
+  if (v === 'INFLATED') return 'verdict inflated';
   return 'verdict routine';
+}
+
+function compareLine(d) {
+  if (!d.compare || d.compare.length === 0) return '';
+  return `<p class="compare">Also at ${d.compare.map((o) => `${o.store} ${money(o.price)}`).join(' · ')}</p>`;
+}
+
+function compareTable(d) {
+  if (!d.compare || d.compare.length === 0) return '';
+  const all = [{ store: d.store, price: d.price, main: true }, ...d.compare.map((o) => ({ store: o.store, price: o.price, main: false }))];
+  all.sort((a, b) => a.price - b.price);
+  const low = all[0].price;
+  const rows = all.map((o) => `<tr><td>${o.store}${o.main ? ' (this deal)' : ''}</td><td>${money(o.price)}</td><td>${o.price === low ? '<span class="best">Lowest</span>' : ''}</td></tr>`).join('\n');
+  return `<h3>Price at other stores</h3>
+  <table class="compare-table"><thead><tr><th>Store</th><th>Price</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="compare-note">Same product, checked 28 Nov 2026. Prices move fast — the store page wins.</p>`;
 }
 
 export function card(d) {
@@ -37,6 +54,7 @@ export function card(d) {
     <p class="save">You save ${money(savedOf(d))}</p>
     <p class="meta">Checked ${checkedLabel(d.checked)} · ${d.source}</p>
     <p class="verdict-note">${d.verdictNote}</p>
+    ${compareLine(d)}
     <a class="buy" href="${d.url}" target="_blank" rel="noopener">View at ${d.store} ↗</a>
   </article>`;
 }
@@ -50,6 +68,7 @@ export function list(all, shown) {
   const totalSaved = all.reduce((s, d) => s + savedOf(d), 0);
   const newLows = all.filter((d) => d.verdict === 'NEW LOW').length;
   const best = Math.max(...all.map(discountOf));
+  const compared = all.filter((d) => d.compare && d.compare.length).length;
   return `<section class="stats">
     <div><strong>${all.length}</strong><span>deals checked</span></div>
     <div><strong>${newLows}</strong><span>new lows</span></div>
@@ -62,10 +81,14 @@ export function list(all, shown) {
       <option value="">All categories</option>
       <option>Audio</option><option>Laptops</option><option>TVs</option>
       <option>Home</option><option>Smart home</option><option>Gaming</option>
+      <option>Kitchen</option><option>Toys</option><option>Cameras</option>
+      <option>Wearables</option><option>Monitors</option><option>Tablets</option>
+      <option>Tools</option>
     </select>
     <select id="store" aria-label="Filter by store">
       <option value="">All stores</option>
       <option>Amazon</option><option>Best Buy</option><option>Target</option><option>Walmart</option>
+      <option>Home Depot</option>
     </select>
     <select id="disc" aria-label="Filter by discount">
       <option value="0">Any discount</option>
@@ -79,7 +102,7 @@ export function list(all, shown) {
       <option value="price">Lowest price first</option>
     </select>
   </section>
-  <p class="count"><span id="count">${shown.length}</span> of ${all.length} deals · all prices checked 28 Nov 2026</p>
+  <p class="count"><span id="count">${shown.length}</span> of ${all.length} deals · all prices checked 28 Nov 2026 · ${compared} products checked at more than one store</p>
   <div class="grid">${rows(shown)}</div>
   <footer class="foot">Prices were read in deals roundups that name each store; check the store page before you pay — prices move fast on Black Friday. Store links open the product search at that store.</footer>`;
 }
@@ -102,6 +125,7 @@ export function deal(d) {
       <div><dt>Store</dt><dd>${d.store}</dd></div>
       <div><dt>Category</dt><dd>${d.category}</dd></div>
     </dl>
+    ${compareTable(d)}
     ${others.length ? `<h3>More in ${d.category}</h3><div class="grid">${others.map(card).join('\n')}</div>` : ''}
   </article>`;
 }
