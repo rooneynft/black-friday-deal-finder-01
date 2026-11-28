@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/rooneynft/black-friday-deal-finder-01/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/rooneynft/black-friday-deal-finder-01/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
 
-A static deal-finder site of 30 real Black Friday deals, each found and
+A static deal-finder site of 38 real Black Friday deals, each found and
 checked by the agent on 28 Nov 2026 in a deals roundup that names the store
 (Yahoo Shopping, CNN Underscored, 9to5Toys, Popular Science, Fox News,
 Benzinga/TradingView).

@@ -64,11 +64,22 @@ export function rows(list) {
   return list.map(card).join('\n');
 }
 
-export function list(all, shown) {
+function pillsRow(all, activeCat) {
+  const counts = {};
+  all.forEach((d) => { counts[d.category] = (counts[d.category] || 0) + 1; });
+  const cats = Object.keys(counts).sort();
+  const pill = (cat, n) => `<button type="button" class="pill${cat === activeCat ? ' active' : ''}" data-cat="${cat}">${cat} ${n}</button>`;
+  return `<div class="pills" id="pills"><button type="button" class="pill${activeCat === '' ? ' active' : ''}" data-cat="">All ${all.length}</button>${cats.map((c) => pill(c, counts[c])).join('')}</div>`;
+}
+
+export function list(all, shown, activeCat = '') {
   const totalSaved = all.reduce((s, d) => s + savedOf(d), 0);
   const newLows = all.filter((d) => d.verdict === 'NEW LOW').length;
   const best = Math.max(...all.map(discountOf));
   const compared = all.filter((d) => d.compare && d.compare.length).length;
+  const strong = all.filter((d) => d.verdict === 'STRONG PRICE').length;
+  const routine = all.filter((d) => d.verdict === 'ROUTINE SALE').length;
+  const inflated = all.filter((d) => d.verdict === 'INFLATED').length;
   return `<section class="stats">
     <div><strong>${all.length}</strong><span>deals checked</span></div>
     <div><strong>${newLows}</strong><span>new lows</span></div>
@@ -83,7 +94,7 @@ export function list(all, shown) {
       <option>Home</option><option>Smart home</option><option>Gaming</option>
       <option>Kitchen</option><option>Toys</option><option>Cameras</option>
       <option>Wearables</option><option>Monitors</option><option>Tablets</option>
-      <option>Tools</option>
+      <option>Phones</option><option>Tools</option>
     </select>
     <select id="store" aria-label="Filter by store">
       <option value="">All stores</option>
@@ -97,12 +108,14 @@ export function list(all, shown) {
       <option value="50">50% off or more</option>
     </select>
     <select id="sort" aria-label="Sort deals">
+      <option value="best">Best deals first</option>
       <option value="save">Biggest saving first</option>
       <option value="pct">Biggest % off first</option>
       <option value="price">Lowest price first</option>
     </select>
   </section>
-  <p class="count"><span id="count">${shown.length}</span> of ${all.length} deals · all prices checked 28 Nov 2026 · ${compared} products checked at more than one store</p>
+  ${pillsRow(all, activeCat)}
+  <p class="count"><span id="count">${shown.length}</span> of ${all.length} deals · ${newLows} new lows · ${strong} strong · ${routine} routine · ${inflated} inflated · all prices checked 28 Nov 2026 · ${compared} products checked at more than one store <span class="toggles"><label class="toggle"><input type="checkbox" id="newlows"> New lows only</label> <label class="toggle"><input type="checkbox" id="hideroutine"> Hide routine &amp; inflated</label></span></p>
   <div class="grid">${rows(shown)}</div>
   <footer class="foot">Prices were read in deals roundups that name each store; check the store page before you pay — prices move fast on Black Friday. Store links open the product search at that store.</footer>`;
 }
