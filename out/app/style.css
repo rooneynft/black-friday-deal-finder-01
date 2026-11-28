@@ -122,6 +122,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 16px 20px 32px; }
 .foot { margin-top: 18px; color: #a99a86; font-size: 12.5px; }
 
 .detail { max-width: 760px; }
+.detail .grid { grid-template-columns: repeat(2, 1fr); }
+.card:hover { border-color: #8a6a3a; }
+.buy:focus-visible, .card h3 a:focus-visible, .toolbar input:focus-visible, .toolbar select:focus-visible {
+  outline: 2px solid #ffc857;
+  outline-offset: 2px;
+}
 .crumb { color: #d8c9b4; font-size: 13px; }
 .detail h2 { font-size: 26px; margin: 6px 0; }
 .blurb.big { font-size: 16px; }
